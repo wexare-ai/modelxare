@@ -3,13 +3,83 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="modelXare by weXare: decentralized AI. Small models that run on your own laptop, shared by people, owned by no lab." />
+    <title>modelXare by weXare: AI, back in your hands</title>
+    <meta name="description" content="Decentralized AI: small models that run on your own laptop, shared by people, owned by no lab. Find a model by what it does and use it right in your browser." />
     <meta name="theme-color" content="#F9F4EA" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <!-- The apex domain redirects here, so this is the one address search engines and link previews keep. -->
+    <link rel="canonical" href="https://www.modelxare.com/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>modelXare by weXare</title>
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Link previews (LinkedIn, Facebook, Slack, iMessage, WhatsApp…). Image: og/card.html, rendered by og/render.mjs. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="modelXare by weXare" />
+    <meta property="og:url" content="https://www.modelxare.com/" />
+    <meta property="og:title" content="modelXare: AI, back in your hands" />
+    <meta property="og:description" content="Small AI models that run on your own laptop. Shared by people, owned by no lab." />
+    <meta property="og:image" content="https://www.modelxare.com/og-image.png" />
+    <meta property="og:image:secure_url" content="https://www.modelxare.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="modelXare: AI, back in your hands. A laptop with small AI models around it: Summarize, Translate, Write, Explain, Answer, Reply." />
+    <meta property="og:locale" content="en_US" />
+    <!-- X / Twitter reads og:* for the rest. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="modelXare: AI, back in your hands" />
+    <meta name="twitter:description" content="Small AI models that run on your own laptop. Shared by people, owned by no lab." />
+    <meta name="twitter:image" content="https://www.modelxare.com/og-image.png" />
+    <meta name="twitter:image:alt" content="modelXare: AI, back in your hands." />
+
+    <!-- Structured data (schema.org) for search engines. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://wexare.com/#organization",
+            "name": "weXare",
+            "url": "https://wexare.com/",
+            "logo": { "@type": "ImageObject", "url": "https://www.modelxare.com/icon-512.png", "width": 512, "height": 512 },
+            "sameAs": ["https://github.com/wexare-ai"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.modelxare.com/#website",
+            "name": "modelXare",
+            "alternateName": "modelXare by weXare",
+            "url": "https://www.modelxare.com/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://wexare.com/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://www.modelxare.com/#app",
+            "name": "modelXare",
+            "url": "https://www.modelxare.com/",
+            "description": "Decentralized AI: small models that run on your own laptop, shared by people, owned by no lab. Find a model by what it does and use it in your browser, on your device.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (modern web browser)",
+            "browserRequirements": "Requires a modern browser with WebAssembly.",
+            "image": "https://www.modelxare.com/og-image.png",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "codeRepository": "https://github.com/wexare-ai/modelxare",
+            "publisher": { "@id": "https://wexare.com/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>modelXare by weXare: AI, back in your hands</h1>
+      <p>Small AI models that run on your own laptop. Shared by people, owned by no lab. modelXare needs JavaScript to run models in your browser.</p>
+    </noscript>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

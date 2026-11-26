@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The app's other screens are #/ routes on this one page, so the page is the whole sitemap. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.modelxare.com/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+</urlset>

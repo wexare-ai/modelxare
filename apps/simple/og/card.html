@@ -1,0 +1,173 @@
+<!doctype html>
+<!--
+  The link-preview card (public/og-image.png, 1200×630) for LinkedIn, X, Slack,
+  iMessage and the rest. Drawn from the landing hero: same headline, tag, mark
+  and colors. Regenerate with `node apps/simple/og/render.mjs` after editing.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Bricolage';
+        src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2');
+        font-weight: 200 800;
+      }
+      @font-face {
+        font-family: 'Brush';
+        src: url('../node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Kalam';
+        font-weight: 700;
+        src: url('../node_modules/@fontsource/kalam/files/kalam-latin-700-normal.woff2') format('woff2');
+      }
+      :root {
+        --paper: #f9f4ea;
+        --white: #fffdf8;
+        --navy: #10183c;
+        --muted: #4a5272;
+        --pink: #ee5873;
+        --pinkl: #fbcad4;
+        --sky: #e5f4ff;
+        --skyline: #bcd9f2;
+        --sunl: #fce7a6;
+        --leaf: #3ca0e9;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--navy);
+        font-family: 'Bricolage', sans-serif;
+        position: relative;
+      }
+      .text {
+        position: absolute;
+        left: 72px;
+        top: 70px;
+        width: 640px;
+        display: grid;
+        justify-items: start;
+        gap: 26px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 10px 16px 5px;
+        rotate: -2deg;
+        background: var(--navy);
+        color: var(--white);
+        font-family: 'Kalam', cursive;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      h1 {
+        font-weight: 800;
+        font-variation-settings: 'opsz' 96;
+        font-size: 112px;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+      }
+      .accent {
+        display: inline-block;
+        font-family: 'Brush', cursive;
+        font-weight: 400;
+        font-size: 1.36em;
+        line-height: 0.75;
+        letter-spacing: 0;
+        color: var(--pink);
+        rotate: -4deg;
+      }
+      p {
+        max-width: 25ch;
+        font-weight: 600;
+        font-size: 31px;
+        line-height: 1.22;
+        color: var(--muted);
+      }
+      .brand {
+        position: absolute;
+        left: 72px;
+        bottom: 52px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 800;
+        font-size: 30px;
+        letter-spacing: -0.02em;
+      }
+      .brand small { font-weight: 600; font-size: 22px; color: var(--muted); letter-spacing: 0; }
+      .brand b { color: var(--pink); }
+      .url {
+        position: absolute;
+        right: 64px;
+        bottom: 56px;
+        font-weight: 700;
+        font-size: 24px;
+        color: var(--muted);
+      }
+      /* The laptop with small models around it, as in the hero. */
+      .art { position: absolute; right: 40px; top: 60px; width: 470px; height: 430px; }
+      .laptop { position: absolute; left: 55px; top: 105px; width: 360px; }
+      .tile {
+        position: absolute;
+        padding: 10px 18px 8px;
+        background: var(--sheet);
+        border: 3px solid var(--navy);
+        border-radius: 8px;
+        box-shadow: 5px 5px 0 var(--navy);
+        font-weight: 700;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <span class="tag">Decentralized AI</span>
+      <h1>AI, back in your <span class="accent">hands</span>.</h1>
+      <p>Small AI models that run on your own laptop. Shared by people, owned by no lab.</p>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <svg class="laptop" viewBox="0 0 320 236">
+        <rect x="34" y="8" width="252" height="172" rx="16" fill="#3ca0e9" />
+        <rect x="50" y="24" width="220" height="140" rx="6" fill="#e5f4ff" />
+        <path d="M6 190 H314 L298 224 H22 Z" fill="#10183c" />
+        <!-- The weXare mark (src/WexareLogo.tsx), unchanged shapes. -->
+        <svg x="114" y="44" width="92" height="92" viewBox="0 0 721 707.66">
+          <defs>
+            <clipPath id="tH"><polygon points="-100,-320.77 1000,779.23 1000,-400" /></clipPath>
+            <clipPath id="tM"><polygon points="-100,-322.77 1000,777.23 -100,1200" /></clipPath>
+            <clipPath id="bH"><polygon points="-100,97.8 1000,1197.8 1000,-400 -100,-400" /></clipPath>
+            <clipPath id="bM"><polygon points="-100,95.8 1000,1195.8 -100,1200" /></clipPath>
+          </defs>
+          <g fill="#10183c">
+            <polygon points="512.43 369.03 547.87 404.28 244.53 707.62 186.49 649.66 128.5 707.65 0 579.16 58 521.15 0 463.15 93.94 369.22 129 404.32 70.43 462.87 128.41 520.91 70.42 578.87 128.5 636.97 186.49 578.97 244.53 636.95 512.43 369.03" clip-path="url(#bM)" />
+            <polygon points="417.91 578.39 476.51 636.97 534.5 578.95 592.5 636.98 650.58 578.88 592.6 520.91 650.57 462.86 382.65 194.96 417.64 159.79 720.98 463.12 663.01 521.16 721 579.13 592.52 707.65 534.5 649.65 476.5 707.66 382.59 613.72 417.91 578.39" />
+            <path d="M625.9,255.33c45.8-50.33,41.06-127.65-7.92-172.84-48.89-45.11-125.53-43.31-172.45,5.29l-237.07,237.07-35.3-35.18L417.26,46.72c67.43-65.34,175.34-60.52,239.77,4.28,65.63,66,67.79,172.14,3.19,240.77l-32.98,33.16-35.33-35.31,33.98-34.28Z" clip-path="url(#tM)" />
+          </g>
+          <g fill="#ee5873">
+            <path d="M274.07,86.36c-47.43-47.48-123.44-48.42-171.51-3.38-48.84,45.29-52.67,122.14-7.71,172.33l243.65,243.64-35.35,35.35L60.69,291.82C-3.36,223.47-1.67,118.12,62.88,52.12,127.51-13.97,233.8-18.09,303.09,45.44l35.24,34.95-35.12,35.13-29.13-29.16Z" />
+            <path d="M625.9,255.33c45.8-50.33,41.06-127.65-7.92-172.84-48.89-45.11-125.53-43.31-172.45,5.29l-237.07,237.07-35.3-35.18L417.26,46.72c67.43-65.34,175.34-60.52,239.77,4.28,65.63,66,67.79,172.14,3.19,240.77l-32.98,33.16-35.33-35.31,33.98-34.28Z" clip-path="url(#tH)" />
+            <polygon points="512.43 369.03 547.87 404.28 244.53 707.62 186.49 649.66 128.5 707.65 0 579.16 58 521.15 0 463.15 93.94 369.22 129 404.32 70.43 462.87 128.41 520.91 70.42 578.87 128.5 636.97 186.49 578.97 244.53 636.95 512.43 369.03" clip-path="url(#bH)" />
+          </g>
+        </svg>
+      </svg>
+      <span class="tile" style="--sheet: var(--sunl); left: 20px; top: 40px; rotate: -5deg">Summarize</span>
+      <span class="tile" style="--sheet: var(--pinkl); left: 250px; top: 6px; rotate: 4deg">Translate</span>
+      <span class="tile" style="--sheet: var(--sky); left: 345px; top: 140px; rotate: -3deg">Write</span>
+      <span class="tile" style="--sheet: var(--white); left: 0px; top: 230px; rotate: 3deg">Explain</span>
+      <span class="tile" style="--sheet: var(--skyline); left: 300px; top: 365px; rotate: 5deg">Reply</span>
+      <span class="tile" style="--sheet: var(--pinkl); left: 70px; top: 375px; rotate: -4deg">Answer</span>
+    </div>
+
+    <div class="brand">modelXare <small>by we<b>X</b>are</small></div>
+    <div class="url">modelxare.com</div>
+  </body>
+</html>
