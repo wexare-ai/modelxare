@@ -1,6 +1,6 @@
 // Renders the link-preview images into public/. Run from the repo root:
 //   node apps/simple/og/render.mjs
-// - og-image.png (1200×630) from og/card.html, for LinkedIn, X, Slack, iMessage…
+// - og-image.png (1200×630 drawn at 2×, so 2400×1260: sharp on retina feeds) from og/card.html, for LinkedIn, X, Slack, iMessage…
 // - icon-512.png and apple-touch-icon.png (180) from public/favicon.svg, for the
 //   structured-data logo and home-screen icons (PNG, since not every reader takes SVG).
 // Uses the Playwright that tests/ already installs.
@@ -14,10 +14,11 @@ const out = (f) => join(here, '../public', f);
 const { chromium } = createRequire(join(here, '../../../tests/package.json'))('@playwright/test');
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(pathToFileURL(join(here, 'card.html')).href);
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: out('og-image.png') });
+const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
+await card.goto(pathToFileURL(join(here, 'card.html')).href);
+await card.evaluate(() => document.fonts.ready);
+await card.screenshot({ path: out('og-image.png') });
+const page = await browser.newPage();
 
 const svg = readFileSync(out('favicon.svg'), 'utf8');
 // iOS rounds the apple-touch-icon itself and fills transparency with black, so that one is opaque navy.
