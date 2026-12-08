@@ -10,6 +10,7 @@ import { Settings } from './Settings.tsx';
 import { MAKER_SITE, SOURCE_CODE, SOURCE_HOST, SourceMark } from './SourceCode.tsx';
 import type { TaskId } from './models.ts';
 import { useOnlineHelp } from './routing.ts';
+import { usePwa } from './pwa.ts';
 import { WexareLogo } from './WexareLogo.tsx';
 import { Train } from './Train.tsx';
 import { Xare } from './Xare.tsx';
@@ -128,6 +129,7 @@ export function App() {
               <span className="connection-text">{CONNECTION[connection]}</span>
             </span>
             <OpenSource />
+            <Install />
             <a className="nav-link" href="#/settings">
               Settings
             </a>
@@ -162,6 +164,8 @@ export function App() {
         </main>
       )}
 
+      <UpdateReady />
+
       <footer className="foot">
         <WexareLogo className="foot-mark" />
         <span>
@@ -170,6 +174,34 @@ export function App() {
             : 'Models run in this browser. What you type is never sent anywhere.'}
         </span>
       </footer>
+    </div>
+  );
+}
+
+/** When the browser offers installation: modelXare in its own window, working offline. The words only on wider screens. */
+function Install() {
+  const pwa = usePwa();
+  if (!pwa.prompt || pwa.installed) return null;
+  return (
+    <button className="nav-link nav-install" onClick={() => void pwa.install()} title="Install modelXare: it opens in its own window and works offline" data-testid="install">
+      <svg className="nav-install-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3v12M7 10l5 5 5-5M4 19h16" />
+      </svg>
+      <span className="nav-code-text">Install</span>
+    </button>
+  );
+}
+
+/** A new version is saved on this device: it starts when people reload, never in the middle of something. */
+function UpdateReady() {
+  const pwa = usePwa();
+  if (!pwa.updateReady) return null;
+  return (
+    <div className="update" role="status" data-testid="update-ready">
+      <span>A new version of modelXare is ready.</span>
+      <button className="update-go" onClick={() => pwa.update()}>
+        Reload
+      </button>
     </div>
   );
 }

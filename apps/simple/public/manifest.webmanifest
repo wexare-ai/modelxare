@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "modelXare by weXare",
+  "short_name": "modelXare",
+  "description": "Small AI models that run on your own device, shared by people, owned by no lab. Find a model by what it does and use it, online or offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./#/try",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F9F4EA",
+  "theme_color": "#F9F4EA",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ask", "short_name": "Ask", "description": "Ask in plain words, and a model on this device does it.", "url": "./#/try", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Xare your model", "short_name": "Xare", "description": "Train, sign and share a model of your own.", "url": "./#/xare", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] },
+    { "name": "Settings", "url": "./#/settings", "icons": [{ "src": "./icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -3,6 +3,7 @@ import { PROVIDERS, remoteProblem, type ProviderId, type RemoteSettings } from '
 import { SPACE_LIMITS, setSpaceLimit, useSpace } from './engine.ts';
 import { size } from './models.ts';
 import { loadOnlineHelp, saveOnlineHelp, useRouterModel } from './routing.ts';
+import { IOS, usePwa } from './pwa.ts';
 
 const PROBLEM: Record<string, string> = {
   'add an API key': 'Add your API key to turn online help on.',
@@ -14,6 +15,7 @@ export function Settings({ back }: { back: () => void }) {
   const [form, setForm] = useState<RemoteSettings>(loadOnlineHelp);
   const [saved, setSaved] = useState(false);
   const router = useRouterModel();
+  const pwa = usePwa();
   const space = useSpace();
   const limits = SPACE_LIMITS.includes(space.limit) ? SPACE_LIMITS : [...SPACE_LIMITS, space.limit].sort((a, b) => a - b);
   const set = (patch: Partial<RemoteSettings>) => {
@@ -121,6 +123,33 @@ export function Settings({ back }: { back: () => void }) {
           <button className="secondary" onClick={() => void router.remove()}>
             Remove from this device
           </button>
+        )}
+      </section>
+
+      <section className="settings" aria-labelledby="offline-title">
+        <h2 id="offline-title">Offline</h2>
+        <p data-testid="offline-status">
+          {pwa.offlineReady
+            ? 'modelXare is saved on this device, so it opens without internet. Models you’ve used work offline too. New ones download when you’re back online.'
+            : 'serviceWorker' in navigator
+              ? 'Saving modelXare on this device so it opens without internet…'
+              : 'This browser can’t keep modelXare for use without internet.'}
+        </p>
+        {pwa.installed ? (
+          <p data-testid="install-status">modelXare is installed on this device.</p>
+        ) : pwa.prompt ? (
+          <div className="actions">
+            <button className="primary" onClick={() => void pwa.install()} data-testid="install-settings">
+              Install modelXare
+            </button>
+            <span className="hint">It opens in its own window, like any other app.</span>
+          </div>
+        ) : (
+          <p className="hint" data-testid="install-status">
+            {IOS
+              ? 'To install it as an app, tap Share, then Add to Home Screen.'
+              : 'To install it as an app, look in your browser’s menu for Install or Add to Home Screen. In Safari on a Mac: File, then Add to Dock.'}
+          </p>
         )}
       </section>
 

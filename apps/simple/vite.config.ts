@@ -14,14 +14,20 @@ const isolation = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
 };
 
-/** Same offline shell as apps/web: sw.js precaches every built asset. */
+/** Files for search engines and link previews only: the app never loads them, so they aren't saved for offline use. */
+const NOT_OFFLINE = new Set(['sw.js', 'og-image.png', 'robots.txt', 'sitemap.xml']);
+
+/**
+ * Same offline shell as apps/web: sw.js precaches every built asset, so the app
+ * (with both runtimes, models aside) opens and runs without a network once loaded.
+ */
 function offlineShell(): Plugin {
   return {
     name: 'wexare-offline-shell',
     apply: 'build',
     generateBundle(_opts, bundle) {
       const publicFiles = readdirSync(join(import.meta.dirname, 'public'));
-      const assets = [...Object.keys(bundle), ...publicFiles].filter((f) => !f.endsWith('.map') && f !== 'sw.js');
+      const assets = [...Object.keys(bundle), ...publicFiles].filter((f) => !f.endsWith('.map') && !NOT_OFFLINE.has(f));
       const version = createHash('sha256').update(assets.sort().join('\n')).digest('hex').slice(0, 16);
       const template = readFileSync(join(import.meta.dirname, '../web/src/sw-template.js'), 'utf8');
       this.emitFile({

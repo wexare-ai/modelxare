@@ -14,6 +14,7 @@ import { choiceGrammar, runtime, toCandidate } from '@wexare/web/src/lib/runtime
 import type { InitResult } from '@wexare/web/src/workers/catalog-api.ts';
 import { buildModels, size, type Model, type TaskId } from './models.ts';
 import { trackDownload } from './analytics.ts';
+import { keepSaved } from './pwa.ts';
 import { Trust } from './trust.ts';
 
 const settings = loadSettings();
@@ -277,6 +278,7 @@ export async function fetchFiles(files: DownloadFile[], keep: string[] = []): Pr
     return room === null ? { status: 'failed' } : { status: 'no-space', room };
   }
   touch(files.map((f) => f.sha256));
+  void keepSaved();
   return { status: 'ok' };
 }
 
