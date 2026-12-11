@@ -4,7 +4,7 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium, expect, test } from '@playwright/test';
-import { MAKER_SITE, SIMPLE, SOURCE_CODE, runDir } from '../support/env.ts';
+import { MAKER_SITE, SIMPLE, SOURCE_CODE, SOURCE_STARS, runDir } from '../support/env.ts';
 
 test('the front page tells the story by scrolling and leads to the app', async () => {
   const profile = mkdtempSync(join(runDir(), 'profile-landing-'));
@@ -20,7 +20,10 @@ test('the front page tells the story by scrolling and leads to the app', async (
     // modelXare is open source: said in the header, with GitHub's mark, linking to the code.
     const openSource = page.getByRole('banner').getByRole('link', { name: 'Open source' });
     await expect(openSource).toHaveAttribute('href', SOURCE_CODE);
-    await expect(openSource.locator('svg')).toBeVisible();
+    await expect(openSource.locator('svg.nav-code-mark')).toBeVisible();
+    // With how many people starred it, read when the app was built: short to see, in full to hear.
+    await expect(openSource.getByTestId('source-stars')).toHaveText(/^1\.2K/);
+    await expect(openSource).toHaveAccessibleName(`Open source, ${SOURCE_STARS.toLocaleString('en')} stars`);
     // modelXare's maker, weXare, links to its site; modelXare itself to the front page.
     await expect(page.getByRole('banner').getByRole('link', { name: 'weXare', exact: true })).toHaveAttribute('href', MAKER_SITE);
 

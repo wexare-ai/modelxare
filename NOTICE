@@ -20,6 +20,8 @@ license.
 
 The GitHub mark in apps/simple/src/SourceCode.tsx (from GitHub's Octicons) belongs to GitHub.
 It is shown only to link to the repository on GitHub, and is not covered by the license.
+The star beside it in apps/simple/src/App.tsx is GitHub's Octicons star-fill icon
+(MIT License, Copyright (c) GitHub Inc.).
 
 Models
 

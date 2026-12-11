@@ -323,6 +323,31 @@ code {
   transform: rotate(-8deg) scale(1.08);
 }
 
+/* GitHub stars, read when the app was built */
+.nav-code-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px 2px 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.nav-code-star {
+  width: 13px;
+  height: 13px;
+  color: var(--sun);
+  transition: transform 0.25s var(--snap);
+}
+
+.nav-code:hover .nav-code-star {
+  transform: rotate(72deg) scale(1.15);
+}
+
 /* "Install", when the browser offers it */
 .nav-install {
   display: inline-flex;
@@ -2250,6 +2275,13 @@ a.secondary {
   .nav-link {
     font-size: 16px;
   }
+  /* on phones the stars without their outline, to leave room */
+  .nav-code-stars {
+    margin-left: -4px;
+    padding: 0;
+    border: 0;
+    gap: 2px;
+  }
   /* on phones the mark alone; screen readers still hear "Open source" */
   .nav-code-text {
     position: absolute;
@@ -2327,6 +2359,13 @@ a.secondary {
   }
   .about dd {
     margin-bottom: 10px;
+  }
+}
+
+/* on most phones the stars aren't shown, so the connection keeps its room (screen readers still hear them in the link's name) */
+@media (max-width: 439px) {
+  .nav-code-stars {
+    display: none;
   }
 }
 

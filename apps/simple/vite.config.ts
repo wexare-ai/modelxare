@@ -39,8 +39,39 @@ function offlineShell(): Plugin {
   };
 }
 
+/**
+ * How many people starred the code on GitHub (__SOURCE_STARS__), read once when
+ * the app is built (every deploy), so visitors' browsers never ask GitHub and it
+ * shows offline. WEXARE_SOURCE_STARS sets it instead (tests), "" for none. Not
+ * when developing, another host, no network or GitHub's rate limit: null, and
+ * no count is shown.
+ */
+function sourceStars(): Plugin {
+  return {
+    name: 'wexare-source-stars',
+    async config(_config, { command }) {
+      const repo = loadClientConfig().sourceCode?.match(/^https:\/\/(?:www\.)?github\.com\/([^/]+\/[^/]+)$/)?.[1];
+      const given = process.env.WEXARE_SOURCE_STARS;
+      let stars: unknown = null;
+      if (given !== undefined) {
+        stars = given.trim() === '' ? null : Number(given);
+        if (stars !== null && !(Number.isSafeInteger(stars) && (stars as number) >= 0)) throw new Error(`WEXARE_SOURCE_STARS: ${JSON.stringify(given)} isn't a number of stars`);
+      } else if (command === 'build' && repo) {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${repo}`, { headers: { Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(5000) });
+          if (res.ok) stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
+        } catch {
+          // offline or slow: no count
+        }
+      }
+      const count = typeof stars === 'number' && Number.isSafeInteger(stars) && stars >= 0 ? stars : null;
+      return { define: { __SOURCE_STARS__: JSON.stringify(count) } };
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), offlineShell()],
+  plugins: [react(), offlineShell(), sourceStars()],
   define: { __CLIENT_CONFIG__: JSON.stringify(loadClientConfig()) },
   server: { port: 5174, strictPort: true, headers: isolation },
   preview: { port: 4174, strictPort: true, headers: isolation },

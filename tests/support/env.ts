@@ -23,6 +23,8 @@ export const WEB = process.env.WEXARE_WEB_URL ?? 'http://localhost:4173';
 export const SIMPLE = process.env.WEXARE_SIMPLE_URL ?? 'http://localhost:4174';
 /** The repository the simple app's build links to as its code (WEXARE_SOURCE_CODE in playwright.config.ts). */
 export const SOURCE_CODE = 'https://github.com/example/modelxare';
+/** The stars the build shows for it (WEXARE_SOURCE_STARS in playwright.config.ts). */
+export const SOURCE_STARS = 1234;
 /** The maker's site the simple app's build links "by weXare" to (WEXARE_MAKER_SITE in playwright.config.ts). */
 export const MAKER_SITE = 'https://maker.example.org';
 

@@ -21,6 +21,14 @@ export const SOURCE_HOST = ON_GITHUB ? 'GitHub' : host;
 /** A file in the repository, as its host shows it ("/blob/main/…" works on GitHub and GitLab). */
 export const sourceFile = (path: string) => (SOURCE_CODE ? `${SOURCE_CODE}/blob/main/${path}` : undefined);
 
+declare const __SOURCE_STARS__: number | null;
+
+/** GitHub stars when this build was made (see vite.config.ts), or null when unknown. */
+export const SOURCE_STARS: number | null = ON_GITHUB ? __SOURCE_STARS__ : null;
+
+/** "66", "1.2K", "12K". */
+export const starCount = (n: number) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+
 /** The folder `git clone` makes: the repository's name. */
 export const CLONE_DIR = SOURCE_CODE?.split('/').pop() ?? '';
 

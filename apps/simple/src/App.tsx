@@ -7,7 +7,7 @@ import { Home } from './Home.tsx';
 import { Landing } from './Landing.tsx';
 import { ModelPage } from './ModelPage.tsx';
 import { Settings } from './Settings.tsx';
-import { MAKER_SITE, SOURCE_CODE, SOURCE_HOST, SourceMark } from './SourceCode.tsx';
+import { MAKER_SITE, SOURCE_CODE, SOURCE_HOST, SOURCE_STARS, SourceMark, starCount } from './SourceCode.tsx';
 import type { TaskId } from './models.ts';
 import { useOnlineHelp } from './routing.ts';
 import { usePwa } from './pwa.ts';
@@ -206,13 +206,36 @@ function UpdateReady() {
   );
 }
 
-/** modelXare is open source, said on every page: its mark and the words, the mark alone on phones. */
+/**
+ * modelXare is open source, said on every page: its mark and the words (the mark
+ * alone on phones), and how many people starred it on GitHub when that's known.
+ */
 function OpenSource() {
   if (!SOURCE_CODE) return null;
+  const stars = SOURCE_STARS === null ? '' : `${SOURCE_STARS.toLocaleString('en')} ${SOURCE_STARS === 1 ? 'star' : 'stars'}`;
   return (
-    <a className="nav-link nav-code" href={SOURCE_CODE} target="_blank" rel="noopener noreferrer" title={`modelXare’s code on ${SOURCE_HOST}`}>
+    <a
+      className="nav-link nav-code"
+      href={SOURCE_CODE}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`modelXare’s code on ${SOURCE_HOST}${stars && `, ${stars}`}`}
+      aria-label={stars ? `Open source, ${stars}` : undefined}
+    >
       <SourceMark className="nav-code-mark" />
       <span className="nav-code-text">Open source</span>
+      {SOURCE_STARS !== null && (
+        <span className="nav-code-stars" data-testid="source-stars">
+          {/* GitHub's Octicons star-fill (MIT, see NOTICE) */}
+          <svg className="nav-code-star" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+            />
+          </svg>
+          {starCount(SOURCE_STARS)}
+        </span>
+      )}
     </a>
   );
 }
